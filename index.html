@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kainat Hameed — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --paper:#F1EDE4;
+    --yolk:#F5C518;
+    --pine:#2F6F5E;
+    --brick:#B33F1E;
+    --line: rgba(241,237,228,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+
+  ::selection{background:var(--yolk);color:var(--ink);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,20,20,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .logo span{color:var(--yolk);}
+  .nav-links{display:flex;gap:36px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;}
+  .nav-links a{position:relative;padding-bottom:4px;transition:color .2s;}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--yolk);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--yolk);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links .avail{color:var(--pine);font-weight:500;}
+  .nav-links .avail::before{content:'● ';font-size:9px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:110px 0 60px;position:relative;}
+  .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--yolk);margin-bottom:22px;display:flex;align-items:center;gap:14px;
+  }
+  .kicker::before{content:'';width:38px;height:1px;background:var(--yolk);}
+  h1.stack{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:900;
+    text-transform:uppercase;
+    line-height:0.86;
+    font-size:clamp(52px, 9vw, 128px);
+    letter-spacing:-0.01em;
+  }
+  h1.stack .out{-webkit-text-stroke:1.5px var(--paper);color:transparent;}
+  .hero-foot{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:60px;
+    margin-top:48px;align-items:end;
+  }
+  .hero-desc{font-size:18px;line-height:1.6;color:rgba(241,237,228,0.78);max-width:46ch;}
+  .hero-meta{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(241,237,228,0.6);}
+  .hero-meta div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);}
+  .hero-meta span:last-child{color:var(--paper);}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-top:70px;padding:16px 0;overflow:hidden;white-space:nowrap;
+    background:var(--paper);
+  }
+  .marquee-track{display:inline-block;animation:scroll 26s linear infinite;}
+  .marquee span{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;font-size:26px;text-transform:uppercase;color:var(--ink);
+    margin:0 28px;letter-spacing:0.01em;
+  }
+  .marquee span:nth-child(4n)::after{content:'✦';color:var(--brick);margin-left:28px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- SECTION LABEL ---------- */
+  .section{padding:120px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;border-bottom:1px solid var(--line);padding-bottom:20px;
+  }
+  .section-head h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;text-transform:uppercase;font-size:clamp(34px,4vw,52px);
+  }
+  .section-head p{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(241,237,228,0.55);max-width:30ch;text-align:right;}
+
+  /* ---------- WORK GRID (scattered table of prints) ---------- */
+  .table{
+    background:radial-gradient(ellipse at 30% 20%, rgba(245,197,24,0.05), transparent 60%);
+    padding:20px 0 10px;
+  }
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px;
+  }
+  .card{
+    background:var(--paper);color:var(--ink);
+    border-radius:2px;padding:26px 24px 22px;
+    transform:rotate(var(--r,-1.5deg));
+    transition:transform .35s ease, box-shadow .35s ease;
+    box-shadow:0 10px 22px rgba(0,0,0,0.35);
+    cursor:pointer;
+    display:flex;flex-direction:column;min-height:280px;
+  }
+  .card:nth-child(2){--r:1.2deg;}
+  .card:nth-child(3){--r:-0.6deg;}
+  .card:nth-child(4){--r:0.9deg;}
+  .card:nth-child(5){--r:-1.1deg;}
+  .card:nth-child(6){--r:1.6deg;}
+  .card:hover{transform:rotate(0deg) translateY(-8px);box-shadow:0 22px 34px rgba(0,0,0,0.45);}
+  .swatch{
+    height:120px;border-radius:1px;margin-bottom:20px;
+    display:flex;align-items:flex-end;padding:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper);
+    background-size:cover;
+  }
+  .swatch.c1{background:linear-gradient(135deg,var(--brick),#7a2a13);}
+  .swatch.c2{background:linear-gradient(135deg,var(--pine),#173e33);}
+  .swatch.c3{background:repeating-linear-gradient(45deg,var(--yolk),var(--yolk) 10px,#e0b100 10px,#e0b100 20px);color:var(--ink);}
+  .swatch.c4{background:linear-gradient(135deg,#3a3a3a,var(--ink));}
+  .swatch.c5{background:linear-gradient(135deg,var(--yolk),var(--brick));color:var(--ink);}
+  .swatch.c6{background:linear-gradient(135deg,var(--pine),var(--yolk));color:var(--ink);}
+  .card-cat{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--brick);margin-bottom:6px;}
+  .card h3{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;line-height:1;margin-bottom:8px;}
+  .card p{font-size:13.5px;line-height:1.5;color:#3d3a34;flex-grow:1;}
+  .card-year{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6b675e;margin-top:14px;border-top:1px solid rgba(0,0,0,0.12);padding-top:10px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;}
+  .about-copy p{font-size:17px;line-height:1.75;color:rgba(241,237,228,0.8);margin-bottom:18px;max-width:52ch;}
+  .about-copy p:first-child{font-size:21px;color:var(--paper);}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .tags span{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding:7px 14px;
+    border:1px solid var(--line);border-radius:20px;color:rgba(241,237,228,0.75);
+  }
+  .stat-block{border-left:1px solid var(--line);padding-left:40px;display:flex;flex-direction:column;gap:32px;justify-content:center;}
+  .stat{display:flex;align-items:baseline;gap:16px;}
+  .stat .num{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:64px;color:var(--yolk);line-height:1;}
+  .stat .lab{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(241,237,228,0.6);max-width:22ch;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--paper);color:var(--ink);
+    border-radius:4px;padding:80px 60px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:40px;
+  }
+  .contact h2{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;
+    font-size:clamp(38px,5.5vw,74px);line-height:0.95;max-width:11ch;
+  }
+  .contact-links{display:flex;flex-direction:column;gap:10px;font-family:'IBM Plex Mono',monospace;}
+  .contact-links a{font-size:16px;display:flex;align-items:center;gap:10px;}
+  .contact-links a::after{content:'↗';font-size:13px;transition:transform .2s;}
+  .contact-links a:hover::after{transform:translate(2px,-2px);}
+  .contact-links a:hover{color:var(--brick);}
+
+  footer{
+    padding:36px 0 50px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(241,237,228,0.4);
+    display:flex;justify-content:space-between;
+  }
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .hero-foot{grid-template-columns:1fr;gap:30px;}
+    .grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .stat-block{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:30px;}
+    .contact{padding:50px 28px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .marquee-track{animation:none;}
+    .card{transition:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--yolk);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">Kainat<span>·</span>Hameed</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="avail">Open for Q4</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero wrap">
+  <div class="kicker">Graphic Designer — Identity &amp; Editorial</div>
+  <h1 class="stack">Design that<br>holds its<br><span class="out">ground.</span></h1>
+
+  <div class="hero-foot">
+    <p class="hero-desc">I build visual identities, print systems, and editorial layouts for brands that need to say something and mean it — six years across independent studios and in-house teams.</p>
+    <div class="hero-meta">
+      <div><span>Based in</span><span>Lahore, PK</span></div>
+      <div><span>Focus</span><span>Brand · Print · Editorial</span></div>
+      <div><span>Status</span><span>Booking Q4 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Brand Identity</span><span>Packaging</span><span>Editorial Design</span><span>Art Direction</span>
+    <span>Brand Identity</span><span>Packaging</span><span>Editorial Design</span><span>Art Direction</span>
+  </div>
+</div>
+
+<section class="section table wrap" id="work">
+  <div class="section-head">
+    <h2>Selected Work</h2>
+    <p>Six projects spanning identity, packaging, and print — 2022–2026.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="swatch c1">FERMENT CO.</div>
+      <div class="card-cat">Brand Identity</div>
+      <h3>Ferment Co.</h3>
+      <p>Full identity system for a small-batch fermentation brand — mark, label architecture, and packaging for eleven SKUs.</p>
+      <div class="card-year">2025 — Branding, Packaging</div>
+    </div>
+    <div class="card">
+      <div class="swatch c2">NOTA</div>
+      <div class="card-cat">Editorial</div>
+      <h3>Nota Quarterly</h3>
+      <p>Layout and typographic system for an independent design journal, built for long-form reading across four issues.</p>
+      <div class="card-year">2024 — Editorial, Typography</div>
+    </div>
+    <div class="card">
+      <div class="swatch c3">HALO</div>
+      <div class="card-cat">Identity</div>
+      <h3>Halo Studio</h3>
+      <p>Rebrand for a lighting design studio — a mark that reads as both a fixture and a signature.</p>
+      <div class="card-year">2025 — Logo, Guidelines</div>
+    </div>
+    <div class="card">
+      <div class="swatch c4">GRID/WORKS</div>
+      <div class="card-cat">Print</div>
+      <h3>Grid/Works</h3>
+      <p>Poster series and exhibition catalogue for a type-focused design collective's annual showcase.</p>
+      <div class="card-year">2023 — Print, Poster</div>
+    </div>
+    <div class="card">
+      <div class="swatch c5">ROOT MARKET</div>
+      <div class="card-cat">Packaging</div>
+      <h3>Root Market</h3>
+      <p>Packaging system for a regional produce co-op — modular labels adaptable across seasonal product runs.</p>
+      <div class="card-year">2024 — Packaging</div>
+    </div>
+    <div class="card">
+      <div class="swatch c6">FIELD NOTES</div>
+      <div class="card-cat">Art Direction</div>
+      <h3>Field Notes Zine</h3>
+      <p>Art direction and cover series for a self-published photography zine, six issues and counting.</p>
+      <div class="card-year">2022–26 — Art Direction</div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="about">
+  <div class="section-head">
+    <h2>About</h2>
+    <p>Where the work comes from.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-copy">
+      <p>I'm a graphic designer working mostly in brand identity and editorial print.</p>
+      <p>My process starts on paper — most systems I build begin as a grid drawn by hand before a single pixel is placed. That discipline carries into the final work: considered type, restrained color, and layouts built to last longer than a trend cycle.</p>
+      <p>I've worked with independent studios, small food and beverage brands, and cultural publications who need an identity that can flex across packaging, print, and web without losing its voice.</p>
+      <div class="tags">
+        <span>Identity Systems</span><span>Editorial Layout</span><span>Packaging</span>
+        <span>Typography</span><span>Art Direction</span><span>Print Production</span>
+      </div>
+    </div>
+    <div class="stat-block">
+      <div class="stat"><span class="num">40+</span><span class="lab">identity and print systems shipped since 2020</span></div>
+      <div class="stat"><span class="num">6</span><span class="lab">years working across independent studios and in-house</span></div>
+      <div class="stat"><span class="num">12</span><span class="lab">brands still using the system I built for them</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="contact">
+  <div class="contact">
+    <h2>Let's start a project.</h2>
+    <div class="contact-links">
+      <a href="mailto:Kainathameed004@gmail.com">Kainathameed004@gamil.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Kainat Hameed</span>
+  <span>Designed &amp; built with care</span>
+</footer>
+
+</body>
+</html>
